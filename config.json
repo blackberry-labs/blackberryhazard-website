@@ -14,8 +14,13 @@
     "blackberryhazard"
   ],
   "theme": "dark",
+  "hero": {
+    "badge": "Komunitas IT & Gamer Indonesia",
+    "title": "Penyuka Blackberry",
+    "titleAccent": "Enggan Yapping"
+  },
   "navbar": {
-    "logo": "./logo.png",
+    "logo": "./logo.jpg",
     "links": [
       {
         "label": "Space",
@@ -78,5 +83,51 @@
       "icon": "facebook",
       "url": "https://facebook.com/groups/example"
     }
-  ]
+  ],
+  "testimonials": [
+    {
+      "name": "Rizky",
+      "role": "Admin/Owner",
+      "avatar": "https://cdn.discordapp.com/avatars/615809804245762058/2eb3f5022e3ab4b6002f232ce96a798b.webp?size=160",
+      "rating": 5,
+      "quote": "Asik bgt cuy"
+    },
+    {
+      "name": "Syahdan",
+      "role": "Admin/Owner",
+      "avatar": "https://cdn.discordapp.com/avatars/443657753731858452/d75b8eeb0579e0a05a4687d6d34e6b52.webp?size=160",
+      "rating": 5,
+      "quote": "Sangat rekomen ini komunitas, apalagi kalau kalian wibu."
+    },
+    {
+      "name": "Isam",
+      "role": "Software Engineer",
+      "initial": "I",
+      "rating": 4,
+      "quote": "Great platform!"
+    }
+  ],
+  "organization": {
+    "team": [
+      "indra87g",
+      "archanaberry",
+      "ilhamjaya08",
+      "rizko77",
+      "paperalt",
+      "iyayn-ajah",
+      "jonfry1175",
+      "MeongPuss",
+      "AlbabRiziq",
+      "malikzzzz"
+    ],
+    "techStack": [
+      { "name": "JavaScript", "icon": "logos:javascript" },
+      { "name": "Rust", "icon": "logos:rust" },
+      { "name": "React", "icon": "logos:react" },
+      { "name": "Hono.js", "icon": "logos:hono" },
+      { "name": "Next.js", "icon": "logos:nextjs-icon" },
+      { "name": "Astro", "icon": "logos:astro-icon" },
+      { "name": "Supabase", "icon": "logos:supabase-icon" }
+    ]
+  }
 }
