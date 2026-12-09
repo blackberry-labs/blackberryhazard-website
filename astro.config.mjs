@@ -18,6 +18,8 @@ export default defineConfig({
     server: {
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      // Allow preview tunnels (e.g. *.trycloudflare.com) to reach the dev server
+      allowedHosts: ['.trycloudflare.com'],
     },
     resolve: {
       alias: {
