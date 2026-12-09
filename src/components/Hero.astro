@@ -1,0 +1,78 @@
+---
+import { config } from '../config';
+---
+
+<section class="relative w-full py-20 md:py-32 lg:py-40 overflow-hidden">
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full bg-surface"></div>
+    <div
+      class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px]"
+    >
+    </div>
+  </div>
+  <div class="container px-4 md:px-6 relative mx-auto">
+    <div class="grid gap-6 lg:grid-cols-2 lg:gap-12 items-center">
+      <div class="reveal flex flex-col justify-center space-y-8">
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class="inline-flex items-center border border-primary bg-primary/10 px-2.5 py-1 text-sm text-primary uppercase tracking-[0.05em] font-medium"
+          >
+            {config.hero.badge}
+          </span>
+        </div>
+        <div class="space-y-4">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tighter text-on-surface">
+            {config.hero.title}{" "}
+            <span class="text-primary">
+              {config.hero.titleAccent}
+            </span>
+          </h1>
+          <p class="max-w-[600px] text-on-surface-variant md:text-xl">
+            {config.description}
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <a
+            href="#community"
+            class="inline-flex items-center justify-center rounded-none bg-primary text-on-primary px-6 py-3 text-sm font-medium hover:bg-primary/90 transition-colors"
+          >
+            Join Komunitas
+          </a>
+          <a
+            href="#testimonials"
+            class="inline-flex items-center justify-center rounded-none border border-outline-variant bg-surface-container px-6 py-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors w-full sm:w-auto"
+          >
+            Baca Testimoni
+          </a>
+        </div>
+        <div class="flex flex-wrap justify-center md:justify-start gap-6 sm:gap-8">
+          <div class="flex flex-col items-center">
+            <div class="text-2xl font-bold text-primary">0</div>
+            <div class="text-xs text-on-surface-variant">Member</div>
+          </div>
+          <div class="hidden sm:block h-10 border-r border-outline mx-4"></div>
+          <div class="flex flex-col items-center">
+            <div class="text-2xl font-bold text-primary">
+              {config.community.length}
+            </div>
+            <div class="text-xs text-on-surface-variant">Platform</div>
+          </div>
+          <div class="hidden sm:block h-10 border-r border-outline mx-4"></div>
+          <div class="flex flex-col items-center">
+            <div class="text-2xl font-bold text-primary">24/7</div>
+            <div class="text-xs text-on-surface-variant">Community</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2 relative w-full lg:w-auto mx-auto lg:ml-auto">
+        <img
+          src={config.thumbnail}
+          alt="Ilustrasi komunitas BlackberryHazard"
+          width="600"
+          height="500"
+          class="w-full h-auto object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>

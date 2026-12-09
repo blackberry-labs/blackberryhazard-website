@@ -2,7 +2,7 @@
 import '../index.css';
 import BaseHead from '../components/BaseHead.astro';
 import { Navbar } from '../components/Navbar';
-import { Footer } from '../components/Footer';
+import Footer from '../components/Footer.astro';
 import { config } from '../config';
 
 export interface Props {
@@ -24,6 +24,6 @@ const lang = config.language.split('-')[0];
     <main class="flex-1 scroll-smooth">
       <slot />
     </main>
-    <Footer client:idle />
+    <Footer />
   </body>
 </html>

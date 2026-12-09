@@ -1,5 +1,5 @@
-import { Icon } from "@iconify/react";
-import { useState, useEffect } from 'react';
+import { Building2, Code, CodeSquare, Menu, Rocket, Terminal, Users, X } from 'lucide-react';
+import { useState, useEffect, type ComponentType } from 'react';
 import { config } from '../config';
 
 export function Navbar() {
@@ -28,16 +28,16 @@ export function Navbar() {
     };
   }, [isMenuOpen]);
 
-  const getIconForLink = (label: string) => {
+  const getIconForLink = (label: string): ComponentType<{ className?: string }> => {
     switch (label.toLowerCase()) {
-      case 'space': return "lucide:rocket";
-      case 'organization': return "lucide:building-2";
-      default: return "lucide:terminal";
+      case 'space': return Rocket;
+      case 'organization': return Building2;
+      default: return Terminal;
     }
   };
 
   const menuItems = [
-    { name: 'Home', href: '/', icon: "lucide:code" },
+    { name: 'Home', href: '/', icon: Code },
     ...config.navbar.links.map(link => ({
       name: link.label,
       href: link.url,
@@ -51,7 +51,7 @@ export function Navbar() {
       <header className="sticky top-0 z-40 w-full bg-[var(--color-surface)]/90 backdrop-blur-md border-b border-[var(--color-outline-variant)] px-4 md:px-8 py-4 flex justify-between items-center">
         <a href="/" className="flex items-center gap-2 group">
           <div className="w-8 h-8 bg-[var(--color-primary)] flex items-center justify-center shadow-none transition-transform group-hover:scale-105">
-            <Icon icon="lucide:code-square" className="w-4 h-4 text-[var(--color-surface-container-highest)]" />
+            <CodeSquare className="w-4 h-4 text-[var(--color-surface-container-highest)]" />
           </div>
           <span className="font-bold text-xl tracking-tight text-on-surface group-hover:text-[var(--color-primary)] transition-colors uppercase tracking-[0.05em]">{config.title}</span>
         </a>
@@ -84,7 +84,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-4">
           <a href="#community" className="hidden md:flex items-center justify-center gap-2 btn-primary px-6 py-2 text-sm uppercase tracking-wider">
-            <Icon icon="lucide:users" className="w-4 h-4" />
+            <Users className="w-4 h-4" />
             Join Server
           </a>
 
@@ -94,7 +94,7 @@ export function Navbar() {
             className="block md:hidden p-2 text-[var(--color-on-surface)] hover:bg-[var(--color-surface-container)] transition border border-outline-variant hover:border-[var(--color-outline-variant)]"
             aria-label="Buka Menu"
           >
-            <Icon icon="lucide:menu" className="w-6 h-6" />
+            <Menu className="w-6 h-6" />
           </button>
         </div>
       </header>
@@ -116,7 +116,7 @@ export function Navbar() {
             className="p-1.5 text-[var(--color-on-surface)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-container)] transition border border-outline-variant hover:border-[var(--color-outline-variant)]"
             aria-label="Tutup Menu"
           >
-            <Icon icon="lucide:x" className="w-5 h-5" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
@@ -147,7 +147,7 @@ export function Navbar() {
                 onClick={() => setIsMenuOpen(false)}
                 className={linkClasses}
               >
-                <Icon icon={item.icon} className={`w-5 h-5 ${isActive ? "text-[var(--color-primary)]" : "text-outline"}`} />
+                {(() => { const ItemIcon = item.icon; return <ItemIcon className={`w-5 h-5 ${isActive ? "text-[var(--color-primary)]" : "text-outline"}`} />; })()}
                 <span className="font-medium text-base tracking-wide uppercase">{item.name}</span>
               </a>
             );

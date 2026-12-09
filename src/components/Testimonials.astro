@@ -1,0 +1,66 @@
+---
+import { config } from '../config';
+import Stars from './Stars.astro';
+
+const quoteIconPath =
+  'M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z';
+---
+
+<section id="testimonials" class="w-full py-20 md:py-28 bg-surface-variant/50">
+  <div class="container px-4 md:px-6 mx-auto">
+    <div class="reveal flex flex-col items-center justify-center space-y-4 text-center mb-16">
+      <h2 class="text-3xl font-semibold tracking-tight md:text-4xl">
+        Apa Kata Mereka Tentang
+        <span class="block mt-2 text-primary">Komunitas Kami?</span>
+      </h2>
+    </div>
+    <div class="grid gap-8 md:gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-16">
+      {
+        config.testimonials.map((t, index) => (
+          <div
+            class:list={[
+              'reveal flex flex-col justify-between rounded-none bg-surface-container p-6 shadow-none border border-outline-variant relative overflow-hidden',
+              index === 1 && 'reveal-delay-1',
+              index === 2 && 'reveal-delay-2',
+            ]}
+          >
+            <div class="absolute top-0 right-0 p-4 opacity-5">
+              <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={quoteIconPath} />
+              </svg>
+            </div>
+            <div class="space-y-4 relative z-10">
+              <div class="flex items-center gap-4">
+                <div class="h-12 w-12 rounded-none overflow-hidden bg-surface-variant">
+                  {t.avatar ? (
+                    <img src={t.avatar} alt={`Avatar ${t.name}`} class="h-full w-full object-cover" />
+                  ) : (
+                    <div class="h-full w-full flex items-center justify-center text-xl font-bold bg-primary/10 text-primary">
+                      {t.initial ?? t.name.charAt(0)}
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <h3 class="font-semibold text-on-surface">{t.name}</h3>
+                  <p class="text-sm text-on-surface-variant">{t.role}</p>
+                </div>
+              </div>
+              <Stars rating={t.rating} />
+              <p class="text-sm/relaxed text-on-surface">{t.quote}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <div class="flex justify-center">
+      <a
+        href={config.community[0]?.url ?? '#community'}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center rounded-none bg-primary text-on-primary px-6 py-3 text-sm font-medium hover:bg-primary/90 transition-colors"
+      >
+        Tulis Testimonimu
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { OrganizationPage } from '../components/OrganizationPage';
-import { JoinCta } from '../components/JoinCta';
+import OrganizationPage from '../components/OrganizationPage.astro';
+import JoinCta from '../components/JoinCta.astro';
 import { config } from '../config';
 ---
 
@@ -9,13 +9,9 @@ import { config } from '../config';
   title={`Organization - ${config.title}`}
   description="Tentang BlackberryHazard - Komunitas IT & Gamer Indonesia"
 >
-  <OrganizationPage client:load />
+  <OrganizationPage />
   <JoinCta
-    client:load
-    titleText1="JOIN OUR"
-    titleText2="GITHUB"
-    titleText3="ORG"
-    titleText4=""
+    title={["JOIN OUR", "GITHUB", "ORG"]}
     description="Tertarik berkontribusi pada project open source BlackberryHazard? Gabung ke GitHub Organization kami sekarang dan mari berkolaborasi!"
     buttonText="Join GitHub Org"
     href="mailto:cihuysomnia@proton.me"

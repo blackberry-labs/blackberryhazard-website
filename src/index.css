@@ -90,6 +90,16 @@
   }
 }
 
+/* Static reveal animation — replaces motion/react entrance animations
+   so static sections can ship as zero-JS .astro components */
+.reveal {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+
 @keyframes fadeIn {
   from {
     opacity: 0;
