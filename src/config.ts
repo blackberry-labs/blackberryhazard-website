@@ -11,6 +11,13 @@ export interface IconLink {
   url: string;
 }
 
+/** Community platform entries use `name` instead of `label` */
+export interface CommunityLink {
+  name: string;
+  icon: string;
+  url: string;
+}
+
 export interface Testimonial {
   name: string;
   role: string;
@@ -51,7 +58,7 @@ export interface SiteConfig {
     legal: NavLink[];
   };
   social: IconLink[];
-  community: IconLink[];
+  community: CommunityLink[];
   testimonials: Testimonial[];
   organization: {
     /** GitHub usernames; avatars are derived from the username */

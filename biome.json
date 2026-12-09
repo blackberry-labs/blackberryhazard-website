@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!dist/**", ".astro/**"]
+    "includes": ["**", "!dist", "!public", "!.astro", "!src/**/*.astro", "!**/*.md"]
   },
   "formatter": {
     "enabled": true,
@@ -17,9 +17,8 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "correctness": {
-        "noUnusedImports": "warn",
         "noUnusedVariables": "warn"
       },
       "style": {
@@ -34,16 +33,9 @@
       "jsxQuoteStyle": "single"
     }
   },
-  "overrides": [
-    {
-      "includes": ["src/**/*.astro", "src/**/*.ts", "src/**/*.tsx"],
-      "linter": {
-        "rules": {
-          "correctness": {
-            "noUnusedVariables": "warn"
-          }
-        }
-      }
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
     }
-  ]
+  }
 }

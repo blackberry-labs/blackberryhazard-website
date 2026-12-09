@@ -1,18 +1,13 @@
-import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import tailwindcss from '@tailwindcss/vite';
-import icon from 'astro-icon';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig } from 'astro/config';
+import icon from 'astro-icon';
 import robotsTxt from 'astro-robots-txt';
 
 export default defineConfig({
   site: 'https://blackberryhazard.com',
-  integrations: [
-    react(),
-    icon(),
-    sitemap(),
-    robotsTxt()
-  ],
+  integrations: [react(), icon(), sitemap(), robotsTxt()],
   vite: {
     plugins: [tailwindcss()],
     server: {

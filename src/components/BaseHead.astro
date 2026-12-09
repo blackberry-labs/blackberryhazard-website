@@ -1,10 +1,10 @@
 ---
+import { SEO } from 'astro-seo';
 import { config } from '../config';
-import { SEO } from "astro-seo";
 
 export interface Props {
-    title?: string;
-    description?: string;
+  title?: string;
+  description?: string;
 }
 
 const { title = config.title, description = config.description } = Astro.props;
