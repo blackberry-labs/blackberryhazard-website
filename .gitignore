@@ -8,5 +8,9 @@ coverage/
 .env*
 !.env.example
 package-lock.json
+screenshot_desktop.png
 
 patch_*.*
+
+# Screenshot output
+screenshots/

@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --port=3000 --host=0.0.0.0",
+    "dev:tunnel": "node scripts/dev-tunnel.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "preview:screenshot": "npm run build && node scripts/preview-screenshot.mjs",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "lint:biome": "biome check .",
@@ -35,6 +37,7 @@
     "@biomejs/biome": "^2.6.10",
     "@iconify-json/logos": "^1.2.21",
     "@types/node": "^22.14.0",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.8.2",
     "vite": "^6.2.3"
