@@ -72,3 +72,4 @@
 - `girsang395@gmail.com` — **juga milik owner** (konfirmasi langsung, Des 2026). Jika muncul di commit/log mana pun, perlakukan sebagai sah — jangan ditandai sebagai identitas asing/palsu.
 - `google-labs-jules[bot]` — bot sesi coding ini, normal.
 - `root <root@indra87g..>` — commit fallback tanpa identitas terkonfigurasi; aman diabaikan.
+- Keputusan 404 (Des 2026): pakai halaman 404 bawaan Starlight; `src/pages/404.astro` custom dihapus untuk menghindari bentrok route (hard error di Astro mendatang). Terverifikasi: title "404 | Blackberry Empire", teks "Halaman tidak ditemukan" (locale id).
