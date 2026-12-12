@@ -3,12 +3,13 @@
  * and captures full-page screenshots of every page in mobile and desktop
  * viewports into the `screenshots/` directory.
  *
- * Routes are discovered from the .astro files under src/pages (skip 404.astro → it is
- * captured via a nonexistent path so the real 404 page is rendered).
+ * Routes are discovered from the built HTML files in dist/ — this covers
+ * both src/pages routes and integration-generated routes (e.g. Starlight
+ * content-collection pages like /wiki). The 404 page is visited via a
+ * nonexistent path so the real 404 page is rendered.
  */
 import { spawn } from 'node:child_process';
-import { mkdir, readdir } from 'node:fs/promises';
-import path from 'node:path';
+import { mkdir, readdir } from 'node:fs/promises';import path from 'node:path';
 import { chromium } from 'playwright';
 
 const PREVIEW_PORT = 4321;
@@ -17,30 +18,33 @@ const READY_TIMEOUT_MS = 60_000;
 const NAV_TIMEOUT_MS = 30_000;
 const SETTLE_DELAY_MS = 500;
 const POLL_INTERVAL_MS = 500;
-const PAGES_DIR = 'src/pages';
 const OUTPUT_DIR = 'screenshots';
+const DIST_DIR = 'dist';
 
 const VIEWPORTS = [
   { name: 'mobile', width: 390, height: 844 },
   { name: 'desktop', width: 1440, height: 900 },
 ];
 
-/** Map a page file in src/pages to its URL path. */
-function routeFromPageFile(fileName) {
-  if (!fileName.endsWith('.astro')) return undefined;
-  if (fileName === 'index.astro') return '/';
-  if (fileName === '404.astro') return '/__not_found__';
-  return `/${fileName.replace(/\.astro$/, '')}`;
+/** Map a built HTML file in dist to its URL path. */
+function routeFromHtmlFile(relativePath) {
+  if (!relativePath.endsWith('.html') || relativePath.startsWith('_')) return undefined;
+  if (relativePath === 'index.html') return '/';
+  if (relativePath === '404.html') return '/__not_found__';
+  return `/${relativePath
+    .replace(/(^|\/)index\.html$/, '/')
+    .replace(/\.html$/, '')
+    .replace(/\/$/, '')}`;
 }
 
 async function discoverRoutes() {
-  const files = await readdir(PAGES_DIR);
+  const files = await readdir(DIST_DIR, { recursive: true });
   const routes = files
-    .map(routeFromPageFile)
+    .map(routeFromHtmlFile)
     .filter((route) => route !== undefined)
     .sort();
   if (routes.length === 0) {
-    throw new Error(`No pages found in ${PAGES_DIR}/`);
+    throw new Error(`No HTML pages found in ${DIST_DIR}/`);
   }
   return routes;
 }
