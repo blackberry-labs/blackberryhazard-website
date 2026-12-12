@@ -13,8 +13,8 @@ import { spawn } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
+import { createInterface } from 'node:readline/promises';
 
 import { waitForServer } from './wait-for-server.mjs';
 
@@ -90,7 +90,12 @@ async function askTunnelMode() {
     );
     const choice = answer.trim().toLowerCase();
     if (choice === '2' || choice === 'b' || choice.startsWith('background')) return 'background';
-    if (choice !== '1' && choice !== '' && !choice.startsWith('l') && !choice.startsWith('langsung')) {
+    if (
+      choice !== '1' &&
+      choice !== '' &&
+      !choice.startsWith('l') &&
+      !choice.startsWith('langsung')
+    ) {
       console.log(`   Pilihan "${answer.trim()}" tidak dikenal — memakai mode langsung.`);
     }
     return 'foreground';
