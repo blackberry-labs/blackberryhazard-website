@@ -22,6 +22,10 @@
       {
         "label": "Organization",
         "url": "/organization"
+      },
+      {
+        "label": "Wiki",
+        "url": "/wiki"
       }
     ]
   },
@@ -114,13 +118,34 @@
       "malikzzzz"
     ],
     "techStack": [
-      { "name": "JavaScript", "icon": "logos:javascript" },
-      { "name": "Rust", "icon": "logos:rust" },
-      { "name": "React", "icon": "logos:react" },
-      { "name": "Hono.js", "icon": "logos:hono" },
-      { "name": "Next.js", "icon": "logos:nextjs-icon" },
-      { "name": "Astro", "icon": "logos:astro-icon" },
-      { "name": "Supabase", "icon": "logos:supabase-icon" }
+      {
+        "name": "JavaScript",
+        "icon": "logos:javascript"
+      },
+      {
+        "name": "Rust",
+        "icon": "logos:rust"
+      },
+      {
+        "name": "React",
+        "icon": "logos:react"
+      },
+      {
+        "name": "Hono.js",
+        "icon": "logos:hono"
+      },
+      {
+        "name": "Next.js",
+        "icon": "logos:nextjs-icon"
+      },
+      {
+        "name": "Astro",
+        "icon": "logos:astro-icon"
+      },
+      {
+        "name": "Supabase",
+        "icon": "logos:supabase-icon"
+      }
     ]
   }
 }
