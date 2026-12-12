@@ -1,0 +1,50 @@
+/*
+ * Starlight theme — Digital Verdance.
+ * Maps the site's design tokens (src/index.css) onto Starlight's
+ * --sl-color-* custom properties. Wired via `customCss` in
+ * astro.config.mjs; loaded only on Starlight (/wiki) pages.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+:root {
+  --sl-font: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces */
+  --sl-color-bg: #0e150f; /* background */
+  --sl-color-bg-nav: #09100a; /* surface-container-lowest */
+  --sl-color-bg-sidebar: #09100a; /* surface-container-lowest */
+  --sl-color-bg-accent: #161d17; /* surface-container-low */
+  --sl-color-bg-accent-hover: #1a211b; /* surface-container */
+  --sl-color-backdrop: rgba(9, 16, 10, 0.6);
+
+  /* Text */
+  --sl-color-white: #dde5da; /* on-surface */
+  --sl-color-text: #dde5da; /* on-surface */
+  --sl-color-muted: #bccabb; /* on-surface-variant */
+  --sl-color-text-accent: #6bfb9a; /* primary */
+  --sl-color-text-invert: #003919; /* on-primary — text on green buttons */
+
+  /* Grays (code blocks, chrome) — lightest to darkest */
+  --sl-color-gray-1: #242c25; /* surface-container-high */
+  --sl-color-gray-2: #1a211b; /* surface-container */
+  --sl-color-gray-3: #161d17; /* surface-container-low */
+  --sl-color-gray-4: #0e150f; /* background */
+  --sl-color-gray-5: #09100a; /* surface-container-lowest */
+  --sl-color-gray-6: #dde5da; /* body text */
+  --sl-color-gray-7: #dde5da; /* strong text — never pure white */
+
+  /* Hairlines */
+  --sl-color-hairline-shade: #3d4a3e; /* outline-variant */
+  --sl-color-hairline: #3d4a3e; /* outline-variant */
+  --sl-color-hairline-shade-light: rgba(255, 255, 255, 0.07);
+}
+
+/* Square corners — matches the site's global radius-0 rule (src/index.css).
+   Scoped to Starlight so it only affects /wiki pages. */
+.sl-link-button,
+.sl-badge,
+starlight-pagination-links a,
+starlight-menu-button,
+search-modal .search-input {
+  border-radius: 0;
+}

@@ -12,6 +12,7 @@ export default defineConfig({
     starlight({
       title: 'Blackberry Empire',
       description: 'Knowledge base komunitas Blackberry Empire',
+      customCss: ['./src/styles/starlight.css'],
       defaultLocale: 'id',
       locales: {
         id: { label: 'Bahasa Indonesia', lang: 'id' },
