@@ -1,18 +1,11 @@
 {
-  "title": "BlackberryHazard",
+  "title": "Blackberry Empire",
   "description": "Komunitas IT & gamer Indonesia. Tempat para penyuka Blackberry yang enggan yapping berkumpul, belajar, dan main bareng.",
   "thumbnail": "./thumbnail.jpg",
   "url": "https://blackberryhazard-website.pages.dev",
   "language": "id-ID",
-  "author": "BlackberryHazard",
-  "keywords": [
-    "komunitas",
-    "IT",
-    "developer",
-    "gamer",
-    "indonesia",
-    "blackberryhazard"
-  ],
+  "author": "Blackberry Empire",
+  "keywords": ["komunitas", "IT", "developer", "gamer", "indonesia", "blackberryhazard"],
   "theme": "dark",
   "hero": {
     "badge": "Komunitas IT & Gamer Indonesia",
@@ -33,7 +26,7 @@
     ]
   },
   "footer": {
-    "copyright": "BlackberryHazard. All rights reserved.",
+    "copyright": "Blackberry Empire. All rights reserved.",
     "menu": [
       {
         "label": "Komunitas",

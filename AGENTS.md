@@ -41,10 +41,7 @@ npm run lint        # Type-check dengan TypeScript (tsc --noEmit)
 npm run clean       # Hapus folder dist/
 ```
 
-> **Penting:** Selalu gunakan `npm`. Jangan gunakan `yarn`, `pnpm`, atau `bun`.
->
-> Script `format`, `test`, dan `coverage` **belum dikonfigurasi**. Tambahkan
-> Prettier/ESLint/Vitest beserta script-nya dulu sebelum mengacu ke perintah tersebut.
+> **Penting:** Selalu gunakan `npm`. namun jika di workspace mu telah terinstall `bun`, langsung saja gunakan `bun`.
 
 ---
 
