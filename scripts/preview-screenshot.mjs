@@ -9,7 +9,8 @@
  * nonexistent path so the real 404 page is rendered.
  */
 import { spawn } from 'node:child_process';
-import { mkdir, readdir } from 'node:fs/promises';import path from 'node:path';
+import { mkdir, readdir } from 'node:fs/promises';
+import path from 'node:path';
 import { chromium } from 'playwright';
 
 const PREVIEW_PORT = 4321;
