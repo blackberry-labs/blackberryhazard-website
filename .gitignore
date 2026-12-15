@@ -8,6 +8,7 @@ coverage/
 .env*
 !.env.example
 package-lock.json
+bun.lock
 screenshot_desktop.png
 
 patch_*.*
@@ -15,5 +16,3 @@ patch_*.*
 # Screenshot output
 screenshots/
 
-# Bun (fallback runtime — proyek standar npm)
-bun.lock

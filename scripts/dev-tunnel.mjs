@@ -1,14 +1,3 @@
-/**
- * dev:tunnel — starts the Astro dev server, waits until it is ready,
- * then opens a quick Cloudflare Tunnel and prints the public URL.
- *
- * On startup the script first asks the developer whether the tunnel
- * should run "langsung" (foreground: cloudflared output streams to the
- * console) or as a "background service" (output goes to a log file).
- *
- * Both processes are children of this script: Ctrl+C (SIGINT) stops
- * the dev server and the tunnel together.
- */
 import { spawn } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -86,7 +75,7 @@ async function askTunnelMode() {
   const rl = createInterface({ input: stdin, output: stdout });
   try {
     const answer = await rl.question(
-      '\n❓ Tunnel: [1] berjalan langsung (output ke console) atau [2] background service (output ke file log)? ',
+      '\n❓ Tunnel: [1] berjalan langsung (output ke console) atau [2] background service ',
     );
     const choice = answer.trim().toLowerCase();
     if (choice === '2' || choice === 'b' || choice.startsWith('background')) return 'background';
