@@ -73,3 +73,13 @@
 - `google-labs-jules[bot]` — bot sesi coding ini, normal.
 - `root <root@indra87g..>` — commit fallback tanpa identitas terkonfigurasi; aman diabaikan.
 - Keputusan 404 (Des 2026): pakai halaman 404 bawaan Starlight; `src/pages/404.astro` custom dihapus untuk menghindari bentrok route (hard error di Astro mendatang). Terverifikasi: title "404 | Blackberry Empire", teks "Halaman tidak ditemukan" (locale id).
+
+## Sesi Wiki Starlight & Upgrade Astro (Des 2026)
+- Upgrade astro 6 → 7.5.1; semua integrasi ikut (@astrojs/react 7.1.10, sitemap 3.7.8, astro-icon, robots-txt, seo). Baru: @astrojs/starlight 0.43.3.
+- **Gotcha Starlight 0.43 + Astro 7**: WAJIB ada `src/content.config.ts` yang mendefinisikan koleksi `docs` (`docsLoader()` + `docsSchema()` dari `@astrojs/starlight/loaders` & `/schema`) — tanpa itu build "sukses" tapi halaman wiki TIDAK dibuat (warning: `collection "docs" does not exist or is empty`).
+- Sidebar Starlight 0.43: API baru — grup butuh `{ label, items: [{ autogenerate: { directory } }] }`, bukan `autogenerate` langsung di grup.
+- Halaman Starlight TIDAK memuat `src/index.css` situs — font (Outfit) & radius-0 harus dideklarasikan ulang di customCss.
+- Tema wiki: `src/styles/starlight.css` memetakan `--sl-color-*` ke token Digital Verdance via `customCss`. Verifikasi computed style Playwright: bg #0e150f, teks #dde5da, font Outfit, link #6bfb9a — exact match.
+- `preview:screenshot` kini memindai `dist/**/*.html` (14 screenshot, /wiki ikut); fix suffix '-index' nyangkut pada rute nested.
+- Kuota `look_at_image` 403 dua kali → fallback verifikasi: computed style Playwright (lebih presisi untuk token) + grep bundle CSS di dist/.
+- Commit sesi: `9c08517` (dev tunnel interaktif), `7ad0ae4` (upgrade astro), `83f866e` (wiki), `3c1be5f` (identitas), `c81bbe8` (404), `8091c22` (tema wiki), `0f059ed` (screenshot dist).
