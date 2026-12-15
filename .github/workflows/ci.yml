@@ -11,13 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Tidak ada lockfile di repo (dihapus — memicu kegagalan deploy),
+      # jadi cache: npm tidak bisa dipakai dan install memakai npm install.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Typecheck, lint and check Astro files
         run: npm run check

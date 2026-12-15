@@ -16,3 +16,6 @@ patch_*.*
 # Screenshot output
 screenshots/
 
+
+# npm lockfile dihapus — deploy gagal ketika file ini ada
+package-lock.json
