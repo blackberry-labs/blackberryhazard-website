@@ -31,6 +31,8 @@ Source code website resmi komunitas **BlackberryHazard** — landing page untuk 
 | `npm run build`   | Build untuk production ke `dist/`    |
 | `npm run preview` | Preview hasil build secara lokal     |
 | `npm run lint`    | Type-check dengan TypeScript (`tsc`) |
+| `npm run dev:tunnel`      | Dev server + port forward publik via Cloudflare Tunnel |
+| `npm run preview:screenshot` | Build + preview, screenshot semua halaman (mobile & desktop) ke `screenshots/` |
 | `npm run clean`   | Hapus folder `dist/`                 |
 
 ## Konfigurasi Konten

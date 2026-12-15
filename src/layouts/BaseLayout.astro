@@ -1,13 +1,13 @@
 ---
 import '../index.css';
 import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
 import { Navbar } from '../components/Navbar';
-import { Footer } from '../components/Footer';
 import { config } from '../config';
 
 export interface Props {
-    title?: string;
-    description?: string;
+  title?: string;
+  description?: string;
 }
 
 const { title, description } = Astro.props;
@@ -24,6 +24,6 @@ const lang = config.language.split('-')[0];
     <main class="flex-1 scroll-smooth">
       <slot />
     </main>
-    <Footer client:idle />
+    <Footer />
   </body>
 </html>

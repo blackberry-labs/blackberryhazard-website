@@ -1,0 +1,61 @@
+---
+interface Props {
+  /** Title lines; the second line is highlighted in the primary color */
+  title?: string[];
+  description?: string;
+  buttonText?: string;
+  href?: string;
+}
+
+const {
+  title = ["LET'S GO", 'SAAT', 'NYA', 'KAMU JOIN!'],
+  description = 'Jadilah bagian dari komunitas developer terbesar di Indonesia. Tingkatkan skill, perluas jaringan, dan raih kesempatan karir bersama kami!',
+  buttonText = 'Join Sekarang',
+  href = '#community',
+} = Astro.props;
+
+const [line1, accent, rest, line4] = title;
+---
+
+<section
+  class="w-full py-20 md:py-32 bg-surface-container border-y border-outline-variant relative overflow-hidden"
+>
+  <div class="pattern-diagonal absolute inset-0 opacity-10"></div>
+  <div class="container px-4 md:px-6 relative mx-auto">
+    <div class="reveal flex flex-col items-center lg:items-start gap-12">
+      <div class="flex-1 text-center lg:text-left space-y-8">
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-on-surface leading-tight">
+            <span class="block">{line1}</span>
+            <span class="block text-5xl md:text-6xl mt-2">
+              <span class="text-primary">{accent}</span>
+              <span class="text-on-surface"> {rest}</span>
+            </span>
+            {line4 && <span class="block mt-2">{line4}</span>}
+          </h2>
+        </div>
+        <p class="text-lg md:text-xl text-on-surface/90 max-w-2xl mx-auto lg:mx-0">
+          {description}
+        </p>
+        <div class="flex justify-center lg:justify-start">
+          <a
+            href={href}
+            class="flex items-center gap-4 px-8 py-4 bg-primary-container hover:brightness-110 text-on-primary-container rounded-none text-lg font-semibold transition-all hover:gap-6 group"
+          >
+            <span>{buttonText}</span>
+            <svg
+              fill="currentColor"
+              viewBox="0 0 448 512"
+              class="w-5 h-5 transition-all group-hover:rotate-45"
+              aria-hidden="true"
+            >
+              <path
+                d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

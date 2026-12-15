@@ -1,17 +1,17 @@
 ---
+import { SEO } from 'astro-seo';
 import { config } from '../config';
-import { SEO } from "astro-seo";
 
 export interface Props {
-    title?: string;
-    description?: string;
+  title?: string;
+  description?: string;
 }
 
 const { title = config.title, description = config.description } = Astro.props;
 
 const siteUrl = config.url.replace(/\/$/, '');
 const ogImage = `${siteUrl}/${config.thumbnail.replace(/^\.\//, '')}`;
-const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B1%3C/text%3E%3C/svg%3E";
+const favicon = '/favicon.svg';
 ---
 
 <meta charset="UTF-8" />
@@ -23,7 +23,7 @@ const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 <SEO
   title={title}
   description={description}
-  canonical={siteUrl}
+  canonical={Astro.url.href}
   openGraph={{
     basic: {
       title: title,
